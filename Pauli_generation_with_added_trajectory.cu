@@ -268,7 +268,7 @@ void onDevice(double* r_h, double* theta_h, double* phi_h, double* p_h, double* 
 
 	printf("dt=%2.6e s\n", dt_h);
 	printf("zdet=%2.6e s\n", zdet_h);
-
+	printf("r_coh=%2.6e m\n", r_coh);
 	printf("Threads per block: %d\n", TPB);
 	printf("Number of blocks: %d\n", blocks);
 
