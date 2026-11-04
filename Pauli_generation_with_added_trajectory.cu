@@ -22,7 +22,7 @@ Euler:	31 4-Byte registers, 24 Bytes of shared memory per thread. 1080Ti => 100.
 
 #define traj 0 // 1 for tracking trajectories, 0 for not tracking them
 
-#define N 30 // Number of electrons
+#define N 1000 // Number of electrons
 
 #define steps 100000 // Maximum allowed number of steps to kill simulation
 
@@ -228,7 +228,7 @@ void onDevice(double* r_h, double* theta_h, double* phi_h, double* p_h, double* 
 
 	double rmin_h = 0.0;
 	double rmax_h = 296e-9;
-	double rcoh_h = 3.7e-9; // Coherence length
+	double rcoh_h = 2.96e-9; // Coherence length
 
 	double dt_h = zdet_h / (10000 * v0_h); // Think about time step
 
@@ -268,7 +268,7 @@ void onDevice(double* r_h, double* theta_h, double* phi_h, double* p_h, double* 
 
 	printf("dt=%2.6e s\n", dt_h);
 	printf("zdet=%2.6e s\n", zdet_h);
-	printf("r_coh=%2.6e m\n", r_coh);
+	printf("r_coh=%2.6e m\n", rcoh_h);
 	printf("Threads per block: %d\n", TPB);
 	printf("Number of blocks: %d\n", blocks);
 
@@ -362,7 +362,7 @@ void onDevice(double* r_h, double* theta_h, double* phi_h, double* p_h, double* 
 		time_t t = time(0);   // get time now
 		struct tm* now = localtime(&t);
 		char filename_t[80];
-		strftime(filename_t, 80, "Overlapping_initialpositions%b%d_%H_%M.txt", now);
+		strftime(filename_t, 80, "Overlapping_initialpositions%b%d_%H_%M_%S.txt", now);
 
 		std::cout.precision(15);
 		std::ofstream myfile;
@@ -401,7 +401,7 @@ void onDevice(double* r_h, double* theta_h, double* phi_h, double* p_h, double* 
 		time_t t = time(0);   // get time now
 		struct tm* now = localtime(&t);
 		char filename_t[80];
-		strftime(filename_t, 80, "trajectories%b%d_%H_%M.txt", now);
+		strftime(filename_t, 80, "trajectories%b%d_%H_%M_%S.txt", now);
 
 		std::cout.precision(15);
 		std::ofstream myfile;
